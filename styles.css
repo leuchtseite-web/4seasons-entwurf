@@ -71,7 +71,7 @@ a:hover{text-decoration-thickness:3px}
 .raum-fuss p{margin:0}
 .raum-fuss strong{font:400 1.2rem/1.2 var(--gross);display:block}
 .raum-fuss a{font-weight:700;display:inline-block;padding:.35rem 0}
-.ki{position:absolute;left:var(--rand);bottom:1rem;font-size:.78rem;margin:0;color:var(--licht);background:rgba(20,19,18,.72);padding:.2rem .5rem}
+.ki{position:absolute;right:var(--rand);bottom:.35rem;z-index:1;font-size:.75rem;line-height:1.4;margin:0;color:#a89c89}
 .schalter{margin-left:auto;flex:none;width:64px;height:92px;padding:0;background:#efe6d6;border:0;border-radius:6px;cursor:pointer;position:relative;box-shadow:0 2px 0 #9d9281,0 8px 22px rgba(0,0,0,.5)}
 .schalter i{position:absolute;inset:16px 16px;border-radius:3px;background:linear-gradient(#fff 0 48%,#c5b9a5 52%);box-shadow:inset 0 0 0 1px #a79b88}
 .schalter[aria-pressed=false] i{background:linear-gradient(#b0a48f 0 48%,#fff 52%)}
@@ -81,16 +81,24 @@ a:hover{text-decoration-thickness:3px}
 .status::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.5em;background:#9a8f80}
 .status.auf::before{background:var(--auf);box-shadow:0 0 12px var(--auf)}
 .hell .status.auf::before{background:#187a3c;box-shadow:none}
+/* Handy und Tablet hochkant: Bild, Überschrift und beide Knöpfe passen auf den ersten Bildschirm, über die Leiste unten */
 @media(max-width:900px),(max-aspect-ratio:1/1){
-  .raum{height:auto;padding-bottom:1.6rem;background:var(--decke)}
+  .raum{--start:clamp(33rem,100svh,62rem);height:auto;padding-bottom:1.6rem;background:var(--decke)}
   .raum canvas{display:none}
-  .raum-bild{position:relative;width:100%;height:auto;max-height:none;aspect-ratio:574/760;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
-  .raum-text{position:relative;left:auto;right:auto;top:auto;margin-top:-34vw;padding-inline:var(--rand)}
-  .raum h1{white-space:normal;font-size:clamp(3.1rem,15.5vw,7rem);text-shadow:0 2px 26px rgba(0,0,0,.85)}
-  .raum-fuss{position:relative;left:auto;right:auto;bottom:auto;padding:1.6rem var(--rand) 0;flex-wrap:wrap}
-  .schalter{position:absolute;right:var(--rand);top:-3.2rem;width:48px;height:70px}.schalter i{inset:12px}
-  .ki{bottom:auto;top:calc(100vw*760/574*.52)}
+  .raum-bild{width:100%;height:calc(var(--start)*.84);aspect-ratio:auto;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(#000 58%,transparent 98%);mask-image:linear-gradient(#000 58%,transparent 98%)}
+  .raum-text{position:relative;left:auto;right:auto;top:auto;display:flex;flex-direction:column;justify-content:flex-end;min-height:var(--start);padding:7rem var(--rand) 2.3rem}
+  .raum h1{white-space:normal;font-size:clamp(2.7rem,min(15.5vw,8.7svh),7rem);text-shadow:0 2px 26px rgba(0,0,0,.85)}
+  .raum-text .gross{margin:.8rem 0 1.2rem}
+  .ki{bottom:auto;top:calc(var(--start) - 1.75rem)}
+  .raum-fuss{position:static;padding:1.4rem var(--rand) 0;flex-wrap:wrap}
+  .schalter{position:absolute;right:var(--rand);top:min(68vw,calc(var(--start)*.42));width:46px;height:66px}.schalter i{inset:12px}
 }
+@media(max-width:760px){
+  .raum{--start:clamp(31rem,calc(100svh - 58px),54rem)}
+  .raum-text .knopf,.nuss .knopf{flex:1 1 0;padding-inline:.6rem;white-space:nowrap}
+}
+@media(max-width:350px){.raum-text .knopf,.nuss .knopf{padding-inline:.2rem;font-size:.95rem}}
+@media(max-width:950px) and (max-height:500px){.raum{--start:22rem}.raum-text{padding-top:5rem}.raum h1{white-space:nowrap}.schalter{top:7rem}}
 
 /* Haarschnitte */
 .wand-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.4rem 3rem;margin-bottom:clamp(1.8rem,3.5vw,3rem)}
@@ -150,7 +158,7 @@ a:hover{text-decoration-thickness:3px}
 .zeiten th,.zeiten td{text-align:left;font-weight:400;padding:.22rem clamp(1rem,3vw,2.2rem) .22rem 0;vertical-align:top;white-space:nowrap}.zeiten .pruefen{white-space:normal}
 @media(max-width:420px){.zeiten th{white-space:normal}.zeiten td{padding-right:0}}
 .zeiten .heute *{font-weight:700}
-@media(max-width:820px){.karte-kopf,.laeden{grid-template-columns:1fr}.karte{-webkit-mask-image:none;mask-image:none}.karte svg{width:165vw;margin-left:-40.7vw}}
+@media(max-width:900px){.karte-kopf,.laeden{grid-template-columns:1fr}.karte{-webkit-mask-image:none;mask-image:none}.karte svg{width:165vw;margin-left:-40.7vw}}
 
 /* Schluss auf Nussbaum */
 .nuss{overflow:hidden;background:#3a2417}
@@ -159,7 +167,7 @@ a:hover{text-decoration-thickness:3px}
 .nuss-mann{width:clamp(170px,24vw,350px);overflow:visible}
 .nuss-mann .deckel{transform:translate(46px,-120px) rotate(16deg);transform-origin:212px 168px;opacity:0}
 .an .nuss-mann .deckel{transition:transform .9s .25s cubic-bezier(.5,1.7,.5,1),opacity .25s .25s;transform:none;opacity:1}
-@media(max-width:700px){.nuss .innen{grid-template-columns:1fr}}
+@media(max-width:700px){.nuss .innen{grid-template-columns:1fr}.nuss-mann{width:130px;justify-self:center}}
 
 /* Unterseiten */
 .seite-kopf{padding:clamp(8rem,15vw,12rem) 0 clamp(2.4rem,5vw,4.5rem)}
@@ -272,7 +280,7 @@ a:hover{text-decoration-thickness:3px}
 .inhaber{max-width:34rem;margin:auto;padding:2rem 1.15rem 4rem}.inhaber h1{font-size:2rem;margin-bottom:1.4rem}.inhaber h2{font-size:1.2rem;margin:2.4rem 0 1rem}.inhaber .knopf{width:100%}.inhaber .knopf.leer{background:none;color:var(--tinte)}.inhaber .knoepfe{margin-top:1rem}
 @media(max-width:1000px){.briefe{grid-template-columns:1fr;max-width:34rem}.brief h3{min-height:0}}
 @media(max-width:860px){#anfrage{grid-template-columns:1fr}.zettel{position:static}}
-@media(max-width:560px){.a6{grid-template-columns:repeat(4,minmax(0,1fr))}.a3{grid-template-columns:1fr 1fr}.felder{grid-template-columns:1fr}#laeden-wahl{grid-template-columns:1fr}}
+@media(max-width:560px){.a6{grid-template-columns:repeat(4,minmax(0,1fr))}.a3{grid-template-columns:1fr 1fr}.a3 label:last-child:nth-child(odd){grid-column:1/-1}.felder{grid-template-columns:1fr}#laeden-wahl{grid-template-columns:1fr}}
 .falle{position:absolute;left:-9999px}
 .recht{padding-block:0 5rem;max-width:calc(48rem + 2*var(--rand));margin-left:0}
 .recht h2{font-size:1.45rem;margin:2.4rem 0 .6rem;line-height:1.2}
@@ -290,7 +298,7 @@ a:hover{text-decoration-thickness:3px}
   .daumen a{min-height:58px;display:grid;place-content:center;text-align:center;text-decoration:none;font-weight:700;line-height:1.15;font-size:.95rem}
   .daumen a+a{border-left:1px solid #b9ab94}.daumen span{font-weight:400;font-size:.82rem;display:block}
   .daumen a:focus-visible{outline-color:var(--tinte);outline-offset:-4px}
-  .fuss{padding-bottom:6.5rem}
+  .fuss{padding-bottom:6.5rem}.fuss .innen{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1.2rem}.fuss .marke,.fuss small{grid-column:1/-1}.fuss .marke{margin-bottom:1rem}.fuss small{margin-top:.8rem}
 }
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){
