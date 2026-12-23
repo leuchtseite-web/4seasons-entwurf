@@ -59,7 +59,7 @@
   /* ---------- Der Raum: Wabenlampe aus dem Laden, perspektivisch weitergezeichnet ---------- */
   var raum = $(".raum");
   if (raum) (function () {
-    var cv = $("canvas", raum), c = cv.getContext("2d"), knopf = $(".schalter", raum), rohr = [], W, H, P, d, mx = -999, my = -999, an = true, laeuft = false, start = 0;
+    var cv = $("canvas", raum), c = cv.getContext("2d"), rohr = [], W, H, P, d, mx = -999, my = -999, laeuft = false, start = 0;
     function bau() {
       d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W) return;
       cv.width = W * d; cv.height = H * d; P = H * 1.12; rohr = [];
@@ -77,16 +77,15 @@
       for (k = 0; k < 40; k++) neu(k * .04, z0, (k + 1) * .04, z0);
     }
     function male(t) {
-      c.setTransform(d, 0, 0, d, 0, 0); var hell = an ? 1 : .18, y1 = .365 * P, y2 = .593 * P, g, warten = false;
+      c.setTransform(d, 0, 0, d, 0, 0); var y1 = .365 * P, y2 = .593 * P, g, warten = false;
       g = c.createLinearGradient(0, 0, 0, y1); g.addColorStop(0, "#2b231e"); g.addColorStop(1, "#3a302a"); c.fillStyle = g; c.fillRect(0, 0, W, y1 + 1);
       g = c.createLinearGradient(0, y1, 0, y2); g.addColorStop(0, "#3d342e"); g.addColorStop(1, "#2c2420"); c.fillStyle = g; c.fillRect(0, y1, W, y2 - y1 + 1);
       g = c.createLinearGradient(0, y2, 0, H); g.addColorStop(0, "#57473b"); g.addColorStop(.25, "#5f4f43"); g.addColorStop(1, "#372e28"); c.fillStyle = g; c.fillRect(0, y2, W, H - y2);
       g = c.createLinearGradient(P * .5, 0, W, 0); g.addColorStop(0, "rgba(18,16,15,0)"); g.addColorStop(.45, "rgba(18,16,15,.62)"); g.addColorStop(1, "rgba(18,16,15,.8)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      if (!an) { c.fillStyle = "rgba(8,7,7,.72)"; c.fillRect(0, 0, W, H); }
       c.lineCap = "butt"; c.globalCompositeOperation = "lighten";
       rohr.forEach(function (r) {
-        var q = Math.hypot(r.x - mx, r.y - my), nah = klemm(1 - q / 300, 0, 1), z = an ? Math.min(1.15, r.g + nah * nah) : 0, e = t - start - r.s;
-        if (an && e < 0) { z = 0; warten = true; } else if (an && e < 420 && !ruhig) { z *= Math.sin(e * .09 + r.f * 9) > -.1 ? 1 : .12; warten = true; r.v = z; }
+        var q = Math.hypot(r.x - mx, r.y - my), nah = klemm(1 - q / 300, 0, 1), z = Math.min(1.15, r.g + nah * nah), e = t - start - r.s;
+        if (e < 0) { z = 0; warten = true; } else if (e < 420 && !ruhig) { z *= Math.sin(e * .09 + r.f * 9) > -.1 ? 1 : .12; warten = true; r.v = z; }
         r.v += (z - r.v) * (ruhig ? 1 : .22); if (Math.abs(z - r.v) > .01) warten = true;
         if (r.v < .015) return;
         [[7, .045], [3, .12], [1, .95]].forEach(function (l) { c.globalAlpha = Math.min(1, r.v * l[1]); c.strokeStyle = l[0] === 1 ? "#fff0d9" : "#ffcf93"; c.lineWidth = r.w * l[0]; c.beginPath(); c.moveTo(r.a[0], r.a[1]); c.lineTo(r.b[0], r.b[1]); c.stroke(); });
@@ -100,7 +99,6 @@
     if ("ResizeObserver" in window) new ResizeObserver(function () { bau(); rohr.forEach(function (r) { r.s = -1e5; }); los(); }).observe(cv);
     raum.addEventListener("pointermove", function (e) { var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; los(); });
     raum.addEventListener("pointerleave", function () { mx = my = -999; los(); });
-    knopf.addEventListener("click", function () { an = !an; knopf.setAttribute("aria-pressed", an); document.documentElement.classList.toggle("dunkel", !an); start = performance.now(); rohr.forEach(function (r) { r.s = Math.random() * 350; }); los(); });
   })();
 
   /* ---------- Haarschnitte: Spiegelwand mit Filter und Großansicht ---------- */

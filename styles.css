@@ -63,20 +63,15 @@ a:hover{text-decoration-thickness:3px}
 /* Raum (Startbild) */
 .raum{--h:clamp(640px,calc(100svh - 34px),1000px);--bild:calc(var(--h)*1.12);position:relative;height:var(--h);overflow:hidden;background:#1a1614}
 .raum canvas{position:absolute;inset:0;width:100%;height:100%}
-.raum-bild{position:absolute;left:0;top:0;height:var(--bild);width:auto;max-width:none;aspect-ratio:574/1020;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);transition:filter .5s}
+.raum-bild{position:absolute;left:0;top:0;height:var(--bild);width:auto;max-width:none;aspect-ratio:574/1020;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
 .raum-text{position:absolute;left:max(calc(var(--bild)*.585),38vw);right:var(--rand);top:calc(var(--h)*.435)}
-.raum h1{white-space:nowrap;font-size:clamp(2rem,calc((100vw - max(var(--bild)*.585,38vw) - var(--rand))/9.4),6.6rem);text-shadow:0 0 42px rgba(255,214,150,.42);transition:color .5s,text-shadow .5s}
+.raum h1{white-space:nowrap;font-size:clamp(2rem,calc((100vw - max(var(--bild)*.585,38vw) - var(--rand))/9.4),6.6rem);text-shadow:0 0 42px rgba(255,214,150,.42)}
 .raum-text .gross{margin:.9rem 0 1.5rem;max-width:36ch}
 .raum-fuss{position:absolute;left:max(calc(var(--bild)*.585),38vw);right:var(--rand);bottom:clamp(1.2rem,3.4vh,2.4rem);display:flex;align-items:end;gap:clamp(1.4rem,3.4vw,3.6rem)}
 .raum-fuss p{margin:0}
 .raum-fuss strong{font:400 1.2rem/1.2 var(--gross);display:block}
 .raum-fuss a{font-weight:700;display:inline-block;padding:.35rem 0}
 .ki{position:absolute;right:var(--rand);bottom:.35rem;z-index:1;font-size:.75rem;line-height:1.4;margin:0;color:#a89c89}
-.schalter{margin-left:auto;flex:none;width:64px;height:92px;padding:0;background:#efe6d6;border:0;border-radius:6px;cursor:pointer;position:relative;box-shadow:0 2px 0 #9d9281,0 8px 22px rgba(0,0,0,.5)}
-.schalter i{position:absolute;inset:16px 16px;border-radius:3px;background:linear-gradient(#fff 0 48%,#c5b9a5 52%);box-shadow:inset 0 0 0 1px #a79b88}
-.schalter[aria-pressed=false] i{background:linear-gradient(#b0a48f 0 48%,#fff 52%)}
-.dunkel .raum-bild{filter:brightness(.16)}
-.dunkel .raum h1{color:#8f8576;text-shadow:none}
 .status{display:block;font-size:.97rem}
 .status::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.5em;background:#9a8f80}
 .status.auf::before{background:var(--auf);box-shadow:0 0 12px var(--auf)}
@@ -91,14 +86,13 @@ a:hover{text-decoration-thickness:3px}
   .raum-text .gross{margin:.8rem 0 1.2rem}
   .ki{bottom:auto;top:calc(var(--start) - 1.75rem)}
   .raum-fuss{position:static;padding:1.4rem var(--rand) 0;flex-wrap:wrap}
-  .schalter{position:absolute;right:var(--rand);top:min(68vw,calc(var(--start)*.42));width:46px;height:66px}.schalter i{inset:12px}
 }
 @media(max-width:760px){
   .raum{--start:clamp(31rem,calc(100svh - 58px),54rem)}
   .raum-text .knopf,.nuss .knopf{flex:1 1 0;padding-inline:.6rem;white-space:nowrap}
 }
 @media(max-width:350px){.raum-text .knopf,.nuss .knopf{padding-inline:.2rem;font-size:.95rem}}
-@media(max-width:950px) and (max-height:500px){.raum{--start:22rem}.raum-text{padding-top:5rem}.raum h1{white-space:nowrap}.schalter{top:7rem}}
+@media(max-width:950px) and (max-height:500px){.raum{--start:22rem}.raum-text{padding-top:5rem}.raum h1{white-space:nowrap}}
 
 /* Haarschnitte */
 .wand-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.4rem 3rem;margin-bottom:clamp(1.8rem,3.5vw,3rem)}
