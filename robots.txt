@@ -1,0 +1,3 @@
+# Entwurf, noch nicht in Suchmaschinen. Bei Freigabe auf 'Allow: /' ändern.
+User-agent: *
+Disallow: /
